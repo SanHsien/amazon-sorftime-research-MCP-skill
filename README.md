@@ -197,3 +197,6 @@ pwsh -NoProfile -File tools/dev_check.ps1 -Quick
 - 本 Fork 由 [SanHsien](https://github.com/SanHsien) 維護，針對 Windows 11 開發環境、正體中文在地化、自動化測試與程式碼質量治理進行了完整擴充套件。
 - 詳細決策與架構記錄請參閱 [`FORK.md`](FORK.md) 與 [`docs/fork/DECISIONS.md`](docs/fork/DECISIONS.md)。
 
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
