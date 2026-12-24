@@ -5,6 +5,8 @@ description: 亞馬遜爆款 Listing 打造助手（基於 Cosmo 語義演算法
 
 # 亞馬遜爆款 Listing 打造助手（Cosmo / Alexa 新演算法版）
 
+> ⚠️ 賣家精靈 MCP v1 已停用。本技能文件中的賣家精靈工具名若為 v1 名稱，呼叫前依 [`v1-to-v2-mapping.md`](../sellersprite-amazon-research/reference/v1-to-v2-mapping.md) 換成 v2 工具。
+
 ---
 
 ## 🚨 鐵律 0：資料來源優先順序（必須先讀）

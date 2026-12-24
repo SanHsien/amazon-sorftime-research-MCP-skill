@@ -17,7 +17,7 @@
 
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 實測賣家精靈 MCP v2 是否破壞現有串接 | 維護者提供有效的賣家精靈金鑰，或賣家精靈公布 v2 變更說明（沒有金鑰，工具清單與欄位無法驗證；本 fork 不使用 `.mcp.json` 內的上游金鑰） | 用該金鑰跑一次賣家精靈的呼叫（端點、認證、欄位對映）；相容就在 `docs/fork/DECISIONS.md` 補實測結果與日期，不相容就列出要改的檔 | 維護者 | `docs/fork/DECISIONS.md` 2026-11-02、2026-11-08；上游 issue #8（2026-11-08 查仍 open）；`.mcp.json:27`；2026-11-08 無金鑰探測：`https://mcp.sellersprite.com/mcp` 的 `initialize` 回 200，`serverInfo` 為 `sellersprite-mcp-server` 1.0.0，無金鑰的 `tools/list` 只回單一工具 `secret_invalid` |
+| 用真實金鑰驗證賣家精靈 MCP v2 | 維護者提供有效的賣家精靈金鑰（本 fork 不使用 `.mcp.json` 內的上游金鑰） | 用該金鑰跑 `mcp_call.py --list-tools` 與一次 `keyword_trend`，把結果與日期寫進 `docs/fork/DECISIONS.md` | Claude Sonnet | `docs/fork/DECISIONS.md` 2026-12-25 |
 | 補 Sif、西柚洞察、賣家精靈三技能的回應鍵名簡繁相容 | 維護者實際使用這三個廠商之一，或拿到真實回應樣本（目前只驗證過 Sorftime） | 以真實回應樣本寫測試，修前紅修後綠；DECISIONS「已知未涵蓋」該項更新 | Claude Sonnet | `docs/fork/DECISIONS.md:12`；深掃報告「未涵蓋」 |
 | 對真實 Sorftime API 實機跑一次選品流程 | 維護者提供可用的付費 Sorftime 金鑰並同意消耗額度 | 一份完整選品流程的實際輸出（產品數、市場規模評分非預設值）貼入 `docs/fork/DECISIONS.md` | 維護者 | `docs/fork/DECISIONS.md:7`（鍵名事故以離線樣本驗證，未實機） |
 

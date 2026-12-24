@@ -1,6 +1,11 @@
 # `product_research` — 選產品 / 高階商品篩選
 
-對應網頁：大資料選品 → 選產品（`POST /v3/api/product-research`）
+> ⚠️ **v1→v2 遷移提示（2026-11-28）**：本文基於 MCP v1 編寫，v1 已於 2026-12-08 下線。
+> 呼叫時請將文中的 v1 工具名按 [`reference/v1-to-v2-mapping.md`](../reference/v1-to-v2-mapping.md) 換成 v2 等效工具，
+> 引數一律扁平傳遞（v1 的 `request` 巢狀已取消），工具清單以 [`reference/tools_index.md`](../reference/tools_index.md) 為準。
+
+
+對應網頁：大數據選品 → 選產品（`POST /v3/api/product-research`）
 
 ## 用途
 按關鍵詞 + 多維條件（銷量/價格/BSR/評分/利潤/配送/賣家等）篩選 Amazon 商品。

@@ -108,7 +108,7 @@ pip install -r requirements.txt
       "name": "西柚洞察MCP"
     },
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "YOUR_SELLERSPRITE_SECRET_KEY"
       },

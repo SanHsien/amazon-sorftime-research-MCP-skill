@@ -1,6 +1,5 @@
 {
   "mcpServers": {
-     
     "sorftime": {
       "type": "streamableHttp",
       "url": "https://mcp.sorftime.com?key=vte0nhg2sexwc",
@@ -24,11 +23,13 @@
       "description": "西柚洞察跨境電商資料服務，提供ASIN流量分析、關鍵詞競爭、廣告策略等功能。"
     },
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "eaf4c0d6e8284d12"
       },
-      "name": "賣家精靈MCP"
+      "name": "賣家精靈MCP",
+      "type": "streamableHttp",
+      "description": "賣家精靈MCP v2（v1 已於 2026-12-08 下線）；secret-key 請填你自己的真實金鑰"
     }
   }
 }

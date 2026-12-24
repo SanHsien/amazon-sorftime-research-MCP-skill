@@ -1,6 +1,16 @@
 # SellerSprite Amazon Research Skill
 
-> **AI-powered Amazon product research skill** — 43 MCP tools for product discovery, keyword research, competitor analysis, market intelligence, and listing optimization on Amazon.
+> **AI-powered Amazon product research skill** — 31 MCP **v2** tools for product discovery, keyword research, competitor analysis, market intelligence, and listing optimization on Amazon. (Upgraded from MCP v1 — 43 tools — which was sunset on 2026-12-08)
+
+## ⚠️ MCP v2 Migration (2026-11-28)
+
+SellerSprite MCP **v1 was sunset on 2026-12-08**. This skill now targets **v2** (`https://mcp.sellersprite.com/v2/mcp`):
+
+- **Session handshake is required** (initialize → `Mcp-Session-Id` header → initialized) — v1 allowed direct `tools/call`
+- **43 tools → 31 tools** with flat, strictly-validated parameters (the v1 `request` nesting is gone)
+- Results now prefer `result.structuredContent` and carry a `billing` object (charged/remaining units) that must be relayed to the user
+- Old workflow/tactical docs still work: translate v1 tool names via [`reference/v1-to-v2-mapping.md`](reference/v1-to-v2-mapping.md)
+- Tool catalog: [`reference/tools_index.md`](reference/tools_index.md)
 
 ## Overview
 
@@ -40,7 +50,7 @@ Add to your project's `.mcp.json`:
 {
   "mcpServers": {
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "YOUR_SECRET_KEY"
       }

@@ -1,3 +1,8 @@
+# ⚠️ LEGACY v1 指令碼（2026-11-28 標記）
+# 本指令碼為 v1 時代的一次性歷史分析指令碼（硬編碼類目/輸出目錄，產物見 REPORTS-ALL/）。
+# 賣家精靈 MCP v1 已於 2026-12-08 下線，指令碼內的工具名與呼叫方式（request 巢狀）在 v2 已失效。
+# v2 環境請改用 scripts/mcp_call.py（已升級）+ skill.md 中的 v2 工具清單重寫採集邏輯。
+
 #!/usr/bin/env python3
 """Keyword research for Wireless Lavalier Microphones category"""
 import sys, json, urllib.request, time, os

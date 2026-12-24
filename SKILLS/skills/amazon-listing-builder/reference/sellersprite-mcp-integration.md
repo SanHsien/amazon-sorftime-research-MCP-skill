@@ -2,6 +2,9 @@
 
 > 本專案已配置 sellersprite MCP（`.mcp.json`）。本檔案說明如何呼叫各工具獲取真實資料。
 
+> ⚠️ **已改用 MCP v2**：v1 端點 `https://mcp.sellersprite.com/mcp` 已停用。下文第三、四、七節的工具名仍是 v1 名稱，
+> 呼叫前依 [`v1-to-v2-mapping.md`](../../sellersprite-amazon-research/reference/v1-to-v2-mapping.md) 換成 v2 工具，參數一律扁平傳遞。
+
 ---
 
 ## 一、連線配置（已完成）
@@ -11,7 +14,7 @@
 {
   "mcpServers": {
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "<YOUR_KEY>"
       }
@@ -21,7 +24,7 @@
 ```
 
 **關鍵**：
-- URL 必須是 `https://mcp.sellersprite.com/mcp`（不是 `/sse`）
+- URL 必須是 `https://mcp.sellersprite.com/v2/mcp`（不是 `/sse`）
 - 金鑰透過 `headers.secret-key` 傳入（不是 URL 引數）
 
 ---
@@ -31,30 +34,13 @@
 ### 方式 A：MCP 客戶端（推薦）
 直接呼叫 `mcp__sellersprite__<tool_name>`。
 
-### 方式 B：curl（備用）
-```bash
-curl -s -X POST "https://mcp.sellersprite.com/mcp" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -H "secret-key: <YOUR_KEY>" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
-       "params":{"name":"<tool>","arguments":{...}}}'
-```
+### 方式 B：專案內的 `mcp_call.py`（備用、批次）
 
-### 方式 C：Python（批次場景）
-```python
-import json, urllib.request
-payload = json.dumps({"jsonrpc":"2.0","id":1,"method":"tools/call",
-    "params":{"name":"keyword_miner","arguments":{"request":{
-        "marketplace":"US","keyword":"artificial flowers"}}}}}).encode()
-req = urllib.request.Request("https://mcp.sellersprite.com/mcp",
-    data=payload,
-    headers={"Content-Type":"application/json",
-             "Accept":"application/json, text/event-stream",
-             "secret-key":"<KEY>"})
-with urllib.request.urlopen(req) as resp:
-    data = json.loads(resp.read().decode('utf-8'))
-    result = json.loads(data['result']['content'][0]['text'])
+v2 必須先握手才能呼叫工具，`mcp_call.py` 會自動完成。金鑰放環境變數 `SELLERSPRITE_SECRET_KEY`。
+
+```powershell
+python SKILLS/skills/sellersprite-amazon-research/scripts/mcp_call.py --list-tools
+python SKILLS/skills/sellersprite-amazon-research/scripts/mcp_call.py keyword_related_list '{"marketplace":"US","seedKeyword":"artificial flowers"}'
 ```
 
 ---
@@ -143,45 +129,17 @@ with urllib.request.urlopen(req) as resp:
 
 ## 五、呼叫示例
 
-### 示例 1：擴充套件關鍵詞（第一步）
-```python
-import json, urllib.request
+```powershell
+$call = "SKILLS/skills/sellersprite-amazon-research/scripts/mcp_call.py"
 
-def call_mcp(tool, args):
-    payload = json.dumps({"jsonrpc":"2.0","id":1,"method":"tools/call",
-        "params":{"name":tool,"arguments":args}}).encode()
-    req = urllib.request.Request("https://mcp.sellersprite.com/mcp",
-        data=payload,
-        headers={"Content-Type":"application/json",
-                 "Accept":"application/json, text/event-stream",
-                 "secret-key":"<YOUR_KEY>"})
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(json.loads(resp.read())['result']['content'][0]['text'])
+# 示例 1：擴充關鍵詞（第一步）
+python $call keyword_related_list '{"marketplace":"US","seedKeyword":"artificial flowers outdoor"}'
 
-# 關鍵詞擴充套件
-result = call_mcp("keyword_miner", {"request":{
-    "marketplace":"US",
-    "keyword":"artificial flowers outdoor"
-}})
-print(result)
-```
+# 示例 2：抓競品評論（第二步）；v2 單次最多 100 條，仍是樣本
+python $call asin_review_list '{"marketplace":"US","asin":"B0XXXXXXX","limit":100}'
 
-### 示例 2：抓競品評論（第二步）
-```python
-# 獲取競品 ASIN 評論
-result = call_mcp("review", {
-    "marketplace":"US",
-    "asin":"B0XXXXXXX"
-})
-# 注意：最多返回 20 條，是樣本
-```
-
-### 示例 3：競品關鍵詞反查（第一步補充）
-```python
-result = call_mcp("traffic_keyword", {"request":{
-    "marketplace":"US",
-    "asin":"B0XXXXXXX"
-}})
+# 示例 3：競品關鍵詞反查（第一步補充）
+python $call keyword_asin_list '{"marketplace":"US","asins":["B0XXXXXXX"]}'
 ```
 
 ---
@@ -224,6 +182,6 @@ result = call_mcp("traffic_keyword", {"request":{
 ## 八、引用
 
 更多細節參見 `sellersprite-amazon-research` skill 的：
-- `skill.md` — 42 個工具完整清單
+- `skill.md` — v2 工具完整清單
 - `reference/tools_index.md` — 工具索引
 - `comprehensive/listing-optimizer.md` — Listing 診斷流程

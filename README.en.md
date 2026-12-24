@@ -99,7 +99,7 @@ Edit `.mcp.json` in the root directory (see `.env.example` for template):
       "name": "Xiyou Insight MCP"
     },
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "YOUR_SELLERSPRITE_SECRET_KEY"
       },

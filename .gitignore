@@ -48,3 +48,9 @@ Thumbs.db
 .env
 .env.local
 /西柚洞察
+
+# 金鑰防護：技能本機配置目錄與 AK 儲存永遠不入庫
+workspace/
+.1688-AK/
+.sellersprite.json
+.ak_store.json

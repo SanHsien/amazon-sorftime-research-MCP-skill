@@ -1,5 +1,7 @@
 # MCP 強制使用協議（核心鐵律）
 
+> ⚠️ 賣家精靈 MCP v1 已停用。本技能文件中的賣家精靈工具名若為 v1 名稱，呼叫前依 [`v1-to-v2-mapping.md`](../../sellersprite-amazon-research/reference/v1-to-v2-mapping.md) 換成 v2 工具。
+
 > **資料來源優先順序：MCP（賣家精靈）> 瀏覽器**
 >
 > 核心資料必須走 MCP；瀏覽器僅作為 MCP 沒有覆蓋的資料的補充來源。

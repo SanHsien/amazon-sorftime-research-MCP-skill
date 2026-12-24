@@ -184,3 +184,15 @@
 
 - **AGENTS.md**：Excel 段原本叫 agent 用 `xlsxwriter`、「不要用 openpyxl」，依賴段寫「只需 xlsxwriter＋標準庫」；實際 `generate_excel_report.py`、`generate_reports.py` 用 openpyxl，`requirements.txt`／`pyproject.toml` 只宣告 `requests`、`openpyxl`，全 repo 沒有 xlsxwriter import。兩段改成以 `requirements.txt` 為準。category-selection「v6.0 Recent Improvements」變更紀錄移除，只留故障排查兩行。AGENTS.md 是 fork 檔，不影響上游同步。
 - **keyword-research/SKILL.md（上游檔）**：參考文件連到不存在的 `references/sorftime-keyword-api.md`、`references/classification-rules.md`（上游也一樣）；改指向實際的 `references/sorftime-mcp-api.md` 與本檔「階段二」分類提示詞模板。下次同步上游若這兩行衝突，保留本 fork 版。
+
+---
+
+## 2026-12-25: 引進賣家精靈 MCP v2；上游改寫歷史，水位重新對齊
+
+- **水位**：上游改寫了歷史，舊水位 `cfdf288` 已不在 `main` 上。改以 `git diff cfdf288 upstream/main` 逐檔審查實際內容差異（105 檔），水位移到 `9c1ab9b`。
+- **採用：賣家精靈 v2**。2026-12-25 不帶金鑰實測：v1 端點 `https://mcp.sellersprite.com/mcp` 對 `initialize` 回 401（2026-11-08 時回 200），`/v2/mcp` 已存在並回 `INVALID_SECRET`。上游說明 v1 於 2026-12-08 下線，與此相符；不移植的話這個技能無法使用。
+  - `mcp_call.py` 改為 v2 握手、`structuredContent` 解析與計費回報；新增 `v1-to-v2-mapping.md`；`skill.md`、`tools_index.md` 改列 v2 工具；其餘 v1 文件加上換名提示。內容先轉成臺灣繁體，再與本 fork 的修改三方合併。
+  - 本 fork 另外修改：HTTP 或連線失敗時印出可讀訊息，不丟 traceback；`amazon-listing-builder` 的整合說明原本直接呼叫 v1，一併改用 v2；新增 `tests/test_sellersprite_mcp_v2.py`，用本機假伺服器驗證握手順序、金鑰錯誤與缺金鑰。
+  - **未驗證**：沒有金鑰，沒有對真實服務呼叫過任何 v2 工具；工具名與欄位以上游文件為準。
+- **不採用：`1688-xuanpin-sourcing` 技能與兩份示例報告**。它需要 1688 與賣家精靈兩組金鑰，本 fork 無法驗證；示例報告是上游的展示資料。重新考慮條件：維護者要用 1688 尋源。
+- **不採用：上游 README 的聯絡資訊與技能表**，與本 fork 的 README 無關。
