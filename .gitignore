@@ -54,3 +54,7 @@ workspace/
 .1688-AK/
 .sellersprite.json
 .ak_store.json
+
+# 檢查工具每次執行都會重寫的報告
+/upstream-review-report.md
+/dependency-freshness-report.md

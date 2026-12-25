@@ -33,4 +33,4 @@
 
 ## 維護方式
 
-fork：以 `Upstream check` workflow 為訊號（failure＝上游有未審項目），審完在 `docs/fork/DECISIONS.md` 記採用或不採用的理由並推進水位。本機跑 `check_upstream_updates.py --strict` 會改寫 `upstream-review-report.md`，跑完要還原，不要提交。
+fork：以 `Upstream check` workflow 為訊號（failure＝上游有未審項目），審完在 `docs/fork/DECISIONS.md` 記採用或不採用的理由並推進水位。本機跑 `check_upstream_updates.py --strict` 會產生 `upstream-review-report.md`，已列入 `.gitignore`，不用還原。

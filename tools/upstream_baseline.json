@@ -3,7 +3,7 @@
   "branch": "main",
   "reviewed_through": "9c1ab9b6260174e86dbfd608261ba2bac4d68d2c",
   "reviewed_date": "2026-12-25",
-  "reviewed_pr_through": 10,
+  "reviewed_pr_through": 12,
   "reviewed_issue_through": 11,
   "track": "commit",
   "decision_log": "docs/fork/DECISIONS.md"
